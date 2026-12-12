@@ -6,7 +6,7 @@ It is not part of the ChartClock plugin. Do not copy these files into a ChartClo
 
 wp-admin only. The public site is unchanged.
 
-* Admin notices and update nags are captured off the top of every wp-admin page. WordPress update data is not deleted.
+* Admin notices and update nags are captured off the top of every wp-admin page, including the Notifications list and Settings. WordPress update data is not deleted.
 * New notices toast at the top right and fade.
 * The admin bar bell, with an unread count, sits immediately to the right of Howdy and opens the inbox.
 * The left menu item **Notifications** has **All Notifications** and **Settings**.

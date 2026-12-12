@@ -3,7 +3,7 @@
  * Plugin Name: WP Notifications Center
  * Plugin URI: https://chartclock.com
  * Description: Collects wp-admin notices into one inbox with a bell, toasts, and optional browser push. Does not delete WordPress update data.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Jason Renai
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WNC_VERSION', '1.0.0' );
+define( 'WNC_VERSION', '1.0.1' );
 define( 'WNC_FILE', __FILE__ );
 define( 'WNC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WNC_URL', plugin_dir_url( __FILE__ ) );

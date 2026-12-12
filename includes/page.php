@@ -150,6 +150,9 @@ function wnc_render_list_page() {
 						$type = isset( $notice['type'] ) ? (string) $notice['type'] : 'info';
 						$when = ! empty( $notice['updated'] ) ? (int) $notice['updated'] : (int) ( isset( $notice['created'] ) ? $notice['created'] : time() );
 						$html = isset( $notice['html'] ) ? wnc_sanitize_notice_html( $notice['html'] ) : '';
+						// Core admin JS moves div.notice to just under the page title.
+						// Keep the inbox copy in the row.
+						$html = wnc_mark_notices_inline( $html );
 						?>
 						<tr class="<?php echo empty( $notice['read'] ) ? 'wnc-unread' : ''; ?>">
 							<td class="column-primary">

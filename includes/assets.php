@@ -27,7 +27,7 @@ function wnc_enqueue_admin_assets( $hook_suffix ) {
 	wp_enqueue_script(
 		'wnc-admin',
 		WNC_URL . 'assets/js/admin.js',
-		array( 'jquery', 'heartbeat' ),
+		array( 'jquery', 'heartbeat', 'common' ),
 		WNC_VERSION,
 		true
 	);
@@ -61,6 +61,10 @@ function wnc_boot_data() {
 		'toastMs'       => (int) $settings['toast_seconds'] * 1000,
 		'pageUrl'       => self_admin_url( 'admin.php?page=wp-notifications-center' ),
 		'cursor'        => time(),
+		'sweepNotices'  => wnc_is_plugin_admin_page(),
+		'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+		'strayNonce'    => wp_create_nonce( 'wnc_stray' ),
+		'pageSlug'      => isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- current admin page, not a form.
 	);
 
 	if ( current_user_can( 'manage_options' ) ) {

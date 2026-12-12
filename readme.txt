@@ -4,7 +4,7 @@ Tags: admin, notices, notifications
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,7 @@ Collects wp-admin notices into one inbox. Optional browser push, no third-party 
 WP Notifications Center is for wp-admin only. It does not change the public site.
 
 * Notices printed on `admin_notices`, `all_admin_notices`, `network_admin_notices`, and `user_admin_notices` are captured and removed from the top of every admin screen. The underlying WordPress notice data, including update transients, is not deleted.
+* The Notifications list and Settings screens do not print those banners above the page, including Rank Math and Spectra. They stay in the inbox.
 * Core, plugin, and theme update nags are listed in the inbox.
 * New notices toast at the top right and fade out.
 * The admin bar gets a bell with an unread count, placed to the right of Howdy. The bell opens the inbox.
@@ -28,6 +29,9 @@ WP Notifications Center is for wp-admin only. It does not change the public site
 3. Open **Notifications** in wp-admin. Push is under **Notifications → Settings** and is off until you enable it.
 
 == Changelog ==
+
+= 1.0.1 =
+* Keep captured notices in the inbox on the Notifications and Settings screens. Rank Math, Spectra, and other admin banners are not printed above those pages.
 
 = 1.0.0 =
 * Inbox, admin-bar bell, toasts, and optional Web Push for wp-admin notices.

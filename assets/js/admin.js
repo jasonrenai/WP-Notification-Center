@@ -120,8 +120,60 @@
 		}
 	}
 
+	function sweepStrayNotices() {
+		if (!boot.sweepNotices || !document.querySelector) {
+			return;
+		}
+		var nodes = document.querySelectorAll('div.notice, div.updated, div.error, div.update-nag, div.rank-math-notice, div.astra-notice, div.wp-helpers-notice');
+		var list = [];
+		var i;
+		for (i = 0; i < nodes.length; i++) {
+			if (nodes[i].closest('.wnc-body') || nodes[i].classList.contains('wnc-own-notice')) {
+				continue;
+			}
+			list.push(nodes[i]);
+		}
+		var top = list.filter(function (node) {
+			return !list.some(function (other) {
+				return other !== node && other.contains(node);
+			});
+		});
+		if (!top.length) {
+			return;
+		}
+		var html = top.map(function (node) {
+			return node.outerHTML;
+		}).join('');
+		top.forEach(function (node) {
+			if (node.parentNode) {
+				node.parentNode.removeChild(node);
+			}
+		});
+		if (!boot.ajaxUrl || !boot.strayNonce || !window.jQuery) {
+			return;
+		}
+		window.jQuery.post(boot.ajaxUrl, {
+			action: 'wnc_capture_stray',
+			_ajax_nonce: boot.strayNonce,
+			wnc_page: boot.pageSlug || '',
+			html: html
+		}).done(function (res) {
+			if (!res || !res.success || !res.data) {
+				return;
+			}
+			if (res.data.fresh) {
+				showIncoming(res.data.fresh);
+			}
+			if (typeof res.data.unread === 'number') {
+				setUnread(res.data.unread);
+			}
+		});
+	}
+
 	showIncoming(boot.newNotices || []);
 	setUnread(boot.unread || 0);
+	sweepStrayNotices();
+	$(document).ready(sweepStrayNotices);
 
 	$(document).on('heartbeat-send.wnc', function (event, data) {
 		data.wnc = { since: cursor };

@@ -92,6 +92,22 @@
 	}
 }
 
+/* Plugin banners stay out of the Notifications and Settings screens. */
+body.wnc-screen #wpbody-content > .notice,
+body.wnc-screen #wpbody-content > .updated,
+body.wnc-screen #wpbody-content > .update-nag,
+body.wnc-screen #wpbody-content > .error,
+body.wnc-screen #wpbody-content > .rank-math-notice,
+body.wnc-screen #wpbody-content > .astra-notice,
+body.wnc-screen .wrap > .notice:not(.wnc-own-notice),
+body.wnc-screen .wrap > .updated:not(.wnc-own-notice),
+body.wnc-screen .wrap > .error:not(.wnc-own-notice),
+body.wnc-screen .wrap > .update-nag:not(.wnc-own-notice),
+body.wnc-screen .wrap > .rank-math-notice:not(.wnc-own-notice),
+body.wnc-screen .wrap > .astra-notice:not(.wnc-own-notice) {
+	display: none !important;
+}
+
 .wnc-wrap .wnc-bulk {
 	margin: 12px 0;
 }

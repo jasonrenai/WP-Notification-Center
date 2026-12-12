@@ -43,7 +43,7 @@ function wnc_render_settings_page() {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Notification Settings', 'wp-notifications-center' ); ?></h1>
 		<?php if ( $updated ) : ?>
-			<div class="notice notice-success"><p><?php esc_html_e( 'Settings saved.', 'wp-notifications-center' ); ?></p></div>
+			<div class="notice notice-success inline wnc-own-notice"><p><?php esc_html_e( 'Settings saved.', 'wp-notifications-center' ); ?></p></div>
 		<?php endif; ?>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -79,10 +79,10 @@ function wnc_render_settings_page() {
 			<?php esc_html_e( 'Optional. Off until you enable it on this browser. The plugin generates a VAPID key pair and stores it on this site, then delivers Web Push itself. No third-party push vendor is used.', 'wp-notifications-center' ); ?>
 		</p>
 		<?php if ( ! is_ssl() ) : ?>
-			<div class="notice notice-warning inline"><p><?php esc_html_e( 'Browser push requires HTTPS.', 'wp-notifications-center' ); ?></p></div>
+			<div class="notice notice-warning inline wnc-own-notice"><p><?php esc_html_e( 'Browser push requires HTTPS.', 'wp-notifications-center' ); ?></p></div>
 		<?php endif; ?>
 		<?php if ( ! $has_keys ) : ?>
-			<div class="notice notice-error inline"><p><?php esc_html_e( 'VAPID keys could not be generated. This server needs OpenSSL with the P-256 curve.', 'wp-notifications-center' ); ?></p></div>
+			<div class="notice notice-error inline wnc-own-notice"><p><?php esc_html_e( 'VAPID keys could not be generated. This server needs OpenSSL with the P-256 curve.', 'wp-notifications-center' ); ?></p></div>
 		<?php else : ?>
 			<p>
 				<?php esc_html_e( 'Status:', 'wp-notifications-center' ); ?>

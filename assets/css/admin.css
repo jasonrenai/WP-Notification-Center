@@ -1,0 +1,134 @@
+/* Bell sits in the admin bar with the same dashicon treatment as Updates. */
+#wpadminbar #wp-admin-bar-wnc-bell .ab-icon:before {
+	content: "\f488";
+	top: 2px;
+}
+
+@media screen and (max-width: 782px) {
+	#wpadminbar #wp-admin-bar-wnc-bell {
+		display: block;
+	}
+
+	#wpadminbar #wp-admin-bar-wnc-bell .ab-icon:before {
+		top: 3px;
+	}
+}
+
+#wnc-toasts {
+	position: fixed;
+	top: 46px;
+	right: 16px;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: min(360px, calc(100vw - 32px));
+	pointer-events: none;
+}
+
+.wnc-toast {
+	pointer-events: auto;
+	display: block;
+	background: #1d2327;
+	color: #fff;
+	text-decoration: none;
+	padding: 12px 14px;
+	border-radius: 4px;
+	border-left: 4px solid #72aee6;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+	animation: wnc-in 0.18s ease, wnc-out 0.35s ease var(--wnc-life, 6s) forwards;
+}
+
+.wnc-toast:hover,
+.wnc-toast:focus {
+	color: #fff;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.wnc-toast-error {
+	border-left-color: #d63638;
+}
+
+.wnc-toast-warning {
+	border-left-color: #dba617;
+}
+
+.wnc-toast-success {
+	border-left-color: #00a32a;
+}
+
+.wnc-toast-info {
+	border-left-color: #72aee6;
+}
+
+.wnc-toast-text {
+	display: block;
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+@keyframes wnc-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes wnc-out {
+	to {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wnc-toast {
+		animation: none;
+	}
+}
+
+.wnc-wrap .wnc-bulk {
+	margin: 12px 0;
+}
+
+.wnc-wrap .wnc-bulk form,
+.wnc-actions form {
+	display: inline;
+}
+
+.wnc-actions .button,
+.wnc-bulk .button {
+	margin: 0 6px 6px 0;
+}
+
+.wnc-col-type,
+.wnc-col-when {
+	width: 12%;
+}
+
+.wnc-col-actions {
+	width: 18%;
+}
+
+.wnc-unread .wnc-body {
+	font-weight: 600;
+}
+
+.wnc-body .notice,
+.wnc-body .update-nag {
+	margin: 0;
+	box-shadow: none;
+}
+
+.wnc-key {
+	word-break: break-all;
+}
+
+.wnc-push-error {
+	color: #b32d2e;
+}
